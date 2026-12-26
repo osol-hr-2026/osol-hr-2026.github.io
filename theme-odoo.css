@@ -1,0 +1,344 @@
+/* ===== ثيم أودو — معاينة (فرع odoo-preview) =====
+   صفحة النظرة العامة (acc_dash) مستثناة تمامًا: إطارها ومحتواها زي ما هما. */
+:root{
+  --od-primary:#0d5c63; --od-primary-d:#0a464b; --od-accent:#00a09d; --od-gold:#e8a33d;
+  --od-bg:#f9f9fb; --od-panel:#fff; --od-border:#e4e4e8; --od-border-2:#ced4da;
+  --od-text:#374151; --od-muted:#6b7280; --od-hover:#f5f5f7; --od-head:#f9f9fa;
+}
+/* ===== الشريط العلوي (تطبيقات) ===== */
+header.od-top{background:var(--od-primary);color:#fff;border:0;box-shadow:none;padding:0 14px;height:48px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:40;flex-wrap:nowrap;overflow:hidden}
+header.od-top .brand{color:#fff;min-width:0;flex:0 0 auto;gap:8px}
+header.od-top .brand h1{color:#fff;font-size:16px;line-height:1.2;white-space:nowrap}
+/* لوك-أب سطر واحد: العربي واللاتيني على نفس السطر ومفيش قص فوق أو تحت */
+header.od-top .brand-txt{display:inline-flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;white-space:nowrap;overflow:visible}
+header.od-top .brand-en{color:rgba(255,255,255,.78);font-size:10.5px;line-height:1.2;white-space:nowrap}
+header.od-top .brand img{background:#fff;border-radius:8px;padding:2px}
+header.od-top .who{color:rgba(255,255,255,.9);font-size:12px}
+header.od-top .ghost,header.od-top .sm{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.30);border-radius:3px;box-shadow:none}
+header.od-top .ghost:hover{background:rgba(255,255,255,.26)}
+header.od-top .ver-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);color:#fff;border-radius:3px;padding:3px 8px;font-size:11px}
+header.od-top .menu-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.30);border-radius:3px}
+.od-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto}
+.od-tabs::-webkit-scrollbar{display:none}
+.od-tab{color:rgba(255,255,255,.88);padding:6px 9px;border-radius:3px;text-decoration:none;font-size:12.5px;white-space:nowrap}
+.od-tab:hover{background:rgba(255,255,255,.14);color:#fff}
+.od-tab.on{background:rgba(0,0,0,.26);color:#fff;font-weight:700;box-shadow:inset 0 -2px 0 var(--od-gold)}
+.od-grid-btn{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:3px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.30);flex:0 0 auto}
+.od-grid-btn:hover{background:rgba(255,255,255,.26)}
+.od-grid-btn svg{width:15px;height:15px;fill:#fff}
+/* ===== شريط القوائم الفرعي ===== */
+.od-menubar{background:#fff;border-bottom:1px solid var(--od-border);display:flex;gap:2px;align-items:center;padding:0 14px;min-height:42px;overflow-x:auto;position:sticky;top:48px;z-index:30}
+.od-mi{color:var(--od-text);text-decoration:none;padding:6px 10px;border-radius:3px;font-size:13px;white-space:nowrap}
+.od-mi:hover{background:var(--od-hover)}
+.od-mi.on{color:var(--od-primary);font-weight:700;background:var(--od-hover);box-shadow:inset 0 -2px 0 var(--od-primary)}
+.od-sep{color:var(--od-muted);font-size:11px;padding:0 8px;border-inline-start:1px solid var(--od-border);margin-inline-start:8px;white-space:nowrap}
+/* ===== المحتوى (غير صفحة النظرة العامة) ===== */
+body:not(.od-home){background:var(--od-bg);color:var(--od-text)}
+.od-layout{display:block}
+.od-layout main{padding:14px 18px 40px;max-width:none}
+.od-crumb{font-size:12px;color:var(--od-muted);margin-bottom:10px}
+.od-crumb b{color:var(--od-primary);font-weight:700}
+@media (min-width:801px){ .od-layout .side{display:none} .od-layout .menu-btn{display:none} }
+body:not(.od-home) .card{background:var(--od-panel);border:1px solid var(--od-border);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+body:not(.od-home) .card>h2,body:not(.od-home) .card h2{font-size:16px;color:var(--od-text)}
+body:not(.od-home) table.grid{width:100%;border-collapse:collapse;font-size:13px}
+body:not(.od-home) table.grid thead th{background:var(--od-head);color:#4b5563;font-weight:700;border-bottom:1px solid var(--od-border);padding:8px 10px;text-align:start}
+body:not(.od-home) table.grid tbody td{border-bottom:1px solid #f0f0f2;padding:7px 10px}
+body:not(.od-home) table.grid tbody tr:hover{background:var(--od-hover)}
+body:not(.od-home) table.grid tfoot th,body:not(.od-home) table.grid tfoot td{background:#fbfbfc;border-top:1px solid var(--od-border);font-weight:700}
+body:not(.od-home) button,body:not(.od-home) .btn{border-radius:3px;border:1px solid transparent;font-size:13px}
+body:not(.od-home) button:not(.ghost):not(.secondary):not(.danger):not(.ng-h):not(.rp-h){background:var(--od-primary);color:#fff;border-color:var(--od-primary)}
+body:not(.od-home) button.ghost,body:not(.od-home) button.secondary{background:#fff;border-color:var(--od-border-2);color:var(--od-text)}
+body:not(.od-home) button.danger{background:#fff;border-color:#dc3545;color:#dc3545}
+body:not(.od-home) button:hover{filter:brightness(.97)}
+body:not(.od-home) input,body:not(.od-home) select,body:not(.od-home) textarea{border:1px solid var(--od-border-2);border-radius:3px;padding:6px 8px;font-size:13px;background:#fff;color:var(--od-text)}
+body:not(.od-home) input:focus,body:not(.od-home) select:focus,body:not(.od-home) textarea:focus{outline:none;border-color:var(--od-primary);box-shadow:0 0 0 3px rgba(13,92,99,.16)}
+body:not(.od-home) .kpi{border:1px solid var(--od-border);border-radius:4px;background:#fff}
+body:not(.od-home) .kpi.accent{background:var(--od-primary);color:#fff}
+@media print{ .od-top,.od-menubar,.od-crumb{display:none!important} .od-layout main{padding:0} }
+/* ===== شبكة التطبيقات ===== */
+.od-apps-head h2{margin:6px 0 2px;font-size:20px;color:var(--od-text)}
+.od-apps-head p{margin:0 0 16px;color:var(--od-muted);font-size:13px}
+.od-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.od-app{display:block;text-decoration:none;background:#fff;border:1px solid var(--od-border);border-radius:6px;padding:18px 14px;text-align:center;color:var(--od-text);transition:box-shadow .15s,transform .15s,border-color .15s}
+.od-app:hover{box-shadow:0 6px 16px rgba(0,0,0,.08);transform:translateY(-1px);border-color:var(--od-primary)}
+.od-app-ic{font-size:34px;line-height:1;margin-bottom:10px}
+.od-app-t{font-weight:700;font-size:14px}
+.od-app-s{font-size:11px;color:var(--od-muted);margin-top:6px;line-height:1.5}
+/* زرار شاشات النظام في هيدر الصفحة الرئيسية (الكلاسيكي) */
+header.top .od-grid-btn.home-grid-btn{flex:0 0 auto;background:#fff;border:1px solid #cfd8dc;box-shadow:0 1px 2px rgba(0,0,0,.06);width:34px;height:34px}
+header.top .od-grid-btn.home-grid-btn svg{fill:#0d5c63}
+header.top .od-grid-btn.home-grid-btn:hover{background:#eaf2f4;border-color:#0d5c63}
+@media (max-width:560px){ header.top .od-grid-btn.home-grid-btn{width:30px;height:30px} }
+/* ===== أشرطة التنقّل: تمرير واضح بأسهم عند وجود أقسام مخفية ===== */
+.od-strip{display:flex;align-items:center;min-width:0;flex:1 1 auto;position:relative}
+.od-strip.tabs{--odfade:rgba(40,20,35,.45)}
+.od-strip.menu{--odfade:rgba(255,255,255,.98);background:#fff;border-bottom:1px solid var(--od-border);position:sticky;top:48px;z-index:30;padding:0 6px}
+.od-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto}
+.od-tabs::-webkit-scrollbar{display:none}
+.od-menubar{display:flex;gap:2px;align-items:center;min-height:42px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;background:transparent;border:0;position:static;padding:0}
+.od-menubar::-webkit-scrollbar{display:none}
+.od-arrow{display:none;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;border-radius:50%;border:0;padding:0;font-size:16px;line-height:1;cursor:pointer;position:relative;z-index:2;background:rgba(255,255,255,.22);color:#fff}
+.od-arrow:hover{background:rgba(255,255,255,.38)}
+.od-strip.menu .od-arrow{background:#eef2f5;color:#374151;border:1px solid #dfe4ea}
+.od-strip.menu .od-arrow:hover{background:#e2e9ee}
+.od-strip.has-more .od-arrow{display:flex}
+.od-strip.at-start .od-arrow.back{visibility:hidden}
+.od-strip.at-end .od-arrow.fwd{visibility:hidden}
+.od-strip.has-more:not(.at-end)::after{content:'';position:absolute;inset-inline-start:26px;top:0;bottom:0;width:24px;pointer-events:none;background:linear-gradient(to left,transparent,var(--odfade));z-index:1}
+.od-crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){
+  header.od-top{padding:6px 8px;gap:6px;flex-wrap:wrap;row-gap:4px;height:auto;position:static}
+  header.od-top .brand-txt{display:inline-flex;gap:6px}
+  header.od-top .brand h1{font-size:13.5px}
+  header.od-top .brand-en{font-size:8.5px}
+  header.od-top .who{display:none}
+  header.od-top .rb-txt{display:none}
+  header.od-top .ver-chip{display:none}
+  .od-strip.tabs{order:9;flex:1 0 100%;background:rgba(0,0,0,.14);border-radius:3px;padding:2px 4px}
+  header.od-top .od-tab{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 8px;border-radius:6px;font-size:10.5px;line-height:1}
+  header.od-top .od-tab .ni{width:17px;height:17px;opacity:.92}
+  .od-strip.menu{position:relative;top:auto}
+  .od-arrow{width:24px;height:24px;font-size:15px}
+}
+
+/* ===== مكوّنات أودو: كروت، شريط مراحل، قوائم فحص ===== */
+body:not(.od-home) .od-card{background:var(--od-panel);border:1px solid var(--od-border);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin:12px 0;overflow:hidden}
+body:not(.od-home) .od-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--od-border);background:var(--od-head)}
+body:not(.od-home) .od-card-h b{font-size:13.5px;color:var(--od-text)}
+body:not(.od-home) .od-card-b{padding:12px 14px;font-size:13px}
+body:not(.od-home) .od-chip{font-size:11.5px;padding:2px 8px;border-radius:10px;border:1px solid var(--od-border-2);color:var(--od-muted);background:#fff;white-space:nowrap}
+body:not(.od-home) .od-chip.ok{color:#0f766e;border-color:#99e5e2;background:#e8fbfa}
+body:not(.od-home) .od-chip.bad{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+body:not(.od-home) .od-chip.warn{color:#b45309;border-color:#fde68a;background:#fffbeb}
+body:not(.od-home) .od-steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff;border:1px solid var(--od-border);border-radius:4px;margin:12px 0}
+body:not(.od-home) .od-step{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--od-muted);padding:5px 10px;border-radius:3px;border:1px solid var(--od-border);background:#fff;white-space:nowrap}
+body:not(.od-home) .od-step .n{width:18px;height:18px;border-radius:50%;background:var(--od-hover);color:var(--od-muted);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+body:not(.od-home) .od-step.done{color:#0f766e;border-color:#cdeae7;background:#f2fbfa}
+body:not(.od-home) .od-step.done .n{background:#d7f2ef;color:#0f766e}
+body:not(.od-home) .od-step.on{background:var(--od-primary);border-color:var(--od-primary);color:#fff;font-weight:700}
+body:not(.od-home) .od-step.on .n{background:rgba(255,255,255,.25);color:#fff}
+body:not(.od-home) .od-step-sep{color:var(--od-border-2);font-size:12px}
+body:not(.od-home) .od-checks{list-style:none;margin:0;padding:0}
+body:not(.od-home) .od-checks li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f2f2f5;font-size:13px}
+body:not(.od-home) .od-checks li:last-child{border-bottom:0}
+body:not(.od-home) .od-ic{flex:0 0 auto;width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:1px}
+body:not(.od-home) .od-ic.ok{background:#d7f2ef;color:#0f766e}
+body:not(.od-home) .od-ic.bad{background:#fee2e2;color:#b91c1c}
+body:not(.od-home) .od-ic.warn{background:#fef3c7;color:#b45309}
+body:not(.od-home) .od-checks b{font-weight:600}
+@media (max-width:600px){ body:not(.od-home) .od-steps{padding:8px 10px;gap:4px} body:not(.od-home) .od-step{font-size:11.5px;padding:4px 7px} }
+
+/* شريط البحث والفلتر في الأصناف على الموبايل: البحث سطر كامل والفلترين يتقاسموا السطر اللي بعده */
+@media (max-width:800px){
+  #itemSearch,#icFindQ{flex:1 1 100%!important;min-width:0!important}
+  #itemCat,#itemBrand,#icFindCat{flex:1 1 0!important;max-width:none!important;min-width:0!important}
+  .card .no-print[style*="display:flex"]>button{flex:1 1 100%!important;max-width:none!important;white-space:normal}
+}
+/* شارة العدد جوه كارت الملخص متطلعش بره الكارت */
+.sum-card .sc-top{flex-wrap:wrap}
+.sum-card .sc-top .chip{flex:0 0 auto}
+@media (max-width:430px){ header.od-top .brand-en{display:none} }
+/* الشريط بيتزنق قبل 1100: نخفي اسم المستخدم ونخلي أيقوناته، زي الموبايل */
+@media (max-width:1100px){ header.od-top .who{display:none} header.od-top .rb-txt{display:none} }
+/* عناصر الهيدر على سطر واحد: مفيش لفّ ولا قص فوق أو تحت */
+header.od-top .who,header.od-top .company,header.od-top .refresh-btn,header.od-top .btn,header.od-top .ghost{white-space:nowrap}
+
+/* ===== الشريط العلوي على سطرين: كل الأقسام ظاهرة من غير تمرير (سطح المكتب) ===== */
+@media (min-width:761px){
+  body:not(.od-home) header.od-top{height:auto;min-height:48px;flex-wrap:wrap;padding:0 14px}
+  body:not(.od-home) header.od-top .od-strip.tabs{order:9;flex:1 0 100%;background:rgba(0,0,0,.14);border-radius:3px;padding:2px 4px;margin:2px 0 6px}
+  body:not(.od-home) header.od-top .od-tabs{flex-wrap:wrap;overflow-x:visible;row-gap:2px;justify-content:center;gap:4px}
+  /* بلاطات الأقسام: أيقونة فوق واسم تحتها — شكل مقصود مش صف كلمات */
+  body:not(.od-home) header.od-top .od-tab{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 7px;border-radius:6px;font-size:11px;line-height:1;min-width:0}
+  body:not(.od-home) header.od-top .od-tab .ni{width:17px;height:17px;opacity:.92}
+  body:not(.od-home) header.od-top .od-tab.on{background:rgba(0,0,0,.30);box-shadow:inset 0 -2px 0 var(--od-gold)}
+  body:not(.od-home) header.od-top .od-tab.on .ni{opacity:1}
+  body:not(.od-home) .od-strip.menu{top:var(--od-hdr-h,48px)}
+}
+
+/* ===== القائمة الجانبية (☰) بنفس لغة الشريط الجديد — أيقونة سطر + اسم، ومجموعات واضحة ===== */
+nav.side{background:#fff;border-inline-start:1px solid var(--od-border)}
+nav.side .side-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px;background:#fff;color:var(--od-primary);border-bottom:1px solid var(--od-border);border-radius:0}
+nav.side .side-head b{font-size:14px;letter-spacing:.2px}
+nav.side .side-head .close-menu{background:#f1f6f6;color:var(--od-primary);border:1px solid var(--od-border);width:30px;height:30px;padding:0;border-radius:8px}
+nav.side .side-scroll{padding:8px 0 24px}
+nav.side a{display:flex;align-items:center;gap:10px;margin:1px 8px;padding:9px 10px;border-radius:8px;font-size:13.5px;color:var(--od-text)}
+nav.side a:hover{background:#f2f7f7}
+nav.side a.active{background:#e8f2f2;color:var(--od-primary);font-weight:700;box-shadow:inset -3px 0 0 var(--od-primary)}
+nav.side a.top-link{font-weight:600;padding:10px}
+nav.side .ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:7px;background:#f1f6f6;color:var(--od-primary);font-size:15px}
+nav.side .ic.ic-svg svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav.side .ng{margin:2px 0}
+nav.side .ng-h{display:flex;align-items:center;gap:10px;width:calc(100% - 16px);margin:0 8px;padding:9px 10px;border-radius:8px;background:transparent;color:var(--od-text);font-size:13.5px;font-weight:600;border:1px solid transparent}
+nav.side .ng-h:hover{background:#f2f7f7}
+nav.side .ng-h .t{flex:1;text-align:start}
+nav.side .ng-h .chev{opacity:.4;font-size:15px}
+nav.side .ng.has-cur > .ng-h{background:#e8f2f2;color:var(--od-primary);box-shadow:inset -3px 0 0 var(--od-gold)}
+nav.side .ng.open > .ng-h{background:#f2f7f7}
+nav.side .ng-b{margin:2px 26px 8px 8px;padding-inline-start:10px;border-inline-start:2px solid #e6f2f2}
+nav.side .ng-b a{margin:1px 0;font-size:13px;padding:7px 9px}
+nav.side .ng-s{margin:10px 8px 2px;font-size:11px;font-weight:700;color:var(--od-muted);letter-spacing:.4px}
+nav.side .rp-h{display:flex;align-items:center;gap:10px;width:calc(100% - 16px);margin:0 8px;padding:9px 10px;border-radius:8px;background:transparent;color:var(--od-text);font-size:13.5px;font-weight:600;border:1px solid transparent}
+nav.side .rp-h:hover{background:#f2f7f7}
+nav.side .rp-h .ri{width:17px;height:17px;color:var(--od-primary);opacity:.9}
+nav.side .rp-b{margin:2px 26px 8px 8px;padding-inline-start:10px;border-inline-start:2px solid #e6f2f2}
+nav.side .rp-b a.rp-l{margin:1px 0;padding:7px 9px;border-radius:7px;font-size:13px;color:var(--od-text)}
+nav.side .rp-b a.rp-l.active{background:#e8f2f2;color:var(--od-primary);font-weight:700;box-shadow:inset -3px 0 0 var(--od-primary)}
+nav.side .rp-sh{display:flex;align-items:center;gap:8px;margin:10px 4px 2px;font-size:11px;font-weight:700;color:var(--od-muted)}
+nav.side .rp-sh .ri{width:15px;height:15px;color:var(--od-primary);opacity:.8}
+
+/* ===== ☰ على الديسكتوب كمان: نفس قائمة الرئيسية، بتفتح فوق المحتوى ===== */
+/* v583: الدرج ده للشاشات اللي بين 801 و1024 بس — من 1025 وطالع القايمة عمود ثابت جنب المحتوى ومابتختفيش */
+@media (min-width:801px) and (max-width:1024px){
+  body:not(.od-home) .od-layout .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;font-size:18px;border-radius:8px}
+  body:not(.od-home) nav.side{position:fixed;top:0;right:0;bottom:0;width:300px;max-height:none;height:100%;z-index:60;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .22s;box-shadow:-8px 0 30px rgba(0,0,0,.18);visibility:hidden;border-radius:14px 0 0 14px}
+  body:not(.od-home).menu-open nav.side{transform:none;visibility:visible}
+  body:not(.od-home) .menu-overlay{display:block;position:fixed;inset:0;background:rgba(15,10,40,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:55}
+  body:not(.od-home).menu-open .menu-overlay{opacity:1;pointer-events:auto}
+  body:not(.od-home) nav.side .side-head{border-radius:14px 0 0 0}
+}
+
+/* ===== لون القائمة الجانبية من عيلة تيل اللوجو: أرضية فاتحة، صفوف على نفس الدرجة، والقسم الحالي تيل غامق ===== */
+nav.side{background:linear-gradient(180deg,#e6f1f1,#eef6f6);border-inline-start:1px solid #cfe3e3}
+nav.side .side-head{background:var(--od-primary);color:#fff;border-bottom:0}
+nav.side .side-head b{color:#fff}
+nav.side .side-head .close-menu{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+nav.side a{color:#2f4447;background:transparent}
+nav.side a:hover{background:rgba(255,255,255,.75)}
+nav.side a.active{background:var(--od-primary);color:#fff;box-shadow:inset -3px 0 0 var(--od-gold)}
+nav.side a.active .ic{background:rgba(255,255,255,.18);color:#fff}
+nav.side .ic{background:#d3e7e7;color:var(--od-primary)}
+nav.side .ng-h{color:#2f4447;background:transparent}
+nav.side .ng-h:hover{background:rgba(255,255,255,.75)}
+nav.side .ng.has-cur > .ng-h{background:rgba(255,255,255,.92);color:var(--od-primary);box-shadow:inset -3px 0 0 var(--od-gold)}
+nav.side .ng.has-cur > .ng-h .ic{background:#d3e7e7;color:var(--od-primary)}
+nav.side .ng-b{border-inline-start:2px solid #c6dede}
+nav.side .ng-b a{color:#33565a}
+nav.side .ng-b a.active{background:var(--od-primary);color:#fff;box-shadow:inset -3px 0 0 var(--od-gold)}
+nav.side .ng-s{color:#3f5f62}
+nav.side .rp-h{color:#2f4447;background:transparent}
+nav.side .rp-h:hover{background:rgba(255,255,255,.75)}
+nav.side .rp-b{border-inline-start:2px solid #c6dede}
+nav.side .rp-b a.rp-l{color:#33565a}
+nav.side .rp-b a.rp-l:hover{background:rgba(255,255,255,.75)}
+nav.side .rp-b a.rp-l.active{background:var(--od-primary);color:#fff;box-shadow:inset -3px 0 0 var(--od-gold)}
+nav.side .rp-b a.rp-l.active .ri{color:#fff}
+nav.side .rp-sh{color:#3f5f62}
+nav.side .rp-sh .ri{color:var(--od-primary)}
+
+/* ===== المجموعة المفتوحة: درجة أعمق من نفس التيل، وأولادها على أرضية فاتحة مقصودة (مش أبيض) ===== */
+nav.side .ng.open > .ng-h{background:#c9e2e2;color:#0a464b}
+nav.side .ng.open.has-cur > .ng-h{background:#c9e2e2;color:#0a464b;box-shadow:inset -3px 0 0 var(--od-gold)}
+nav.side .ng.open > .ng-b{background:rgba(255,255,255,.50);border-radius:8px;margin-inline-end:8px;padding:4px 6px;border-inline-start:2px solid #b9d6d6}
+nav.side .rp-g.open > .rp-h{background:#c9e2e2;color:#0a464b}
+nav.side .rp-g.open > .rp-b{background:rgba(255,255,255,.50);border-radius:8px;margin-inline-end:8px;padding:4px 6px;border-inline-start:2px solid #b9d6d6}
+
+/* ===== شاشة فاضية عند اختيار قسم من الشريط العلوي (v422) ===== */
+.sec-empty{margin:26px auto 0;max-width:520px;text-align:center;background:#fff;border:1px solid #dbe7e7;border-radius:18px;padding:46px 26px;box-shadow:0 8px 26px rgba(13,92,99,.07)}
+.sec-empty .se-ic{width:66px;height:66px;margin:0 auto 16px;border-radius:19px;background:#e7f3f3;color:#0d5c63;display:flex;align-items:center;justify-content:center}
+.sec-empty .se-ic svg{width:34px;height:34px}
+.sec-empty h2{margin:0 0 10px;font-size:23px;color:#123a3a}
+.sec-empty p{margin:0;color:#6b7c7c;font-size:15px;line-height:1.8}
+@media (max-width:760px){.sec-empty{margin:14px 12px 0;padding:34px 18px;border-radius:16px}.sec-empty h2{font-size:19px}.sec-empty .se-ic{width:56px;height:56px}.sec-empty .se-ic svg{width:28px;height:28px}}
+@media print{.sec-empty{display:none}}
+
+/* ===== v795: جدول التقارير على الشاشة (غامق) — والطباعة تفضل فاتحة ===== */
+@media screen {
+  body:not(.od-home):not(.rep-legacy) .print-area table.grid thead th,
+  body:not(.rep-legacy) .print-area table.grid thead th { background: #0f3d3a !important; color: #fff !important; border-color: #0f3d3a !important; font-weight: 700 !important; }
+  body:not(.rep-legacy) .print-area table.grid tbody tr:nth-child(even) > td { background: #fbfcfd !important; }
+  body:not(.rep-legacy) .print-area table.grid tbody tr.grp > td { background: #f1f5f9 !important; font-weight: 700 !important; }
+  body:not(.rep-legacy) .print-area table.grid tfoot td { background: #f1f5f9 !important; font-weight: 700 !important; border-top: 2px solid #0f3d3a !important; }
+}
+
+/* ===== v808: لمسة «بريميوم» للرئيسية والقائمة الجانبية — نفس المحتوى ونفس الوظايف، أهدى وأوضح ===== */
+:root{
+  --px-teal:#0d5c63; --px-teal-d:#0a474d; --px-gold:#c9a24a;
+  --px-line:#e6edee; --px-ink:#12292c; --px-mut:#6b7f83; --px-soft:#fbfcfc;
+}
+
+/* --- القائمة الجانبية: سطر أهدى، أيقونة رمادية، والعنصر النشط ورقة بيضا بخط تيل رفيع --- */
+nav.side{ background:var(--px-soft); border-inline-start:1px solid var(--px-line); }
+nav.side .side-head{ background:#fff; color:var(--px-mut); border-bottom:1px solid var(--px-line); padding:14px 16px 10px; border-radius:0; }
+nav.side .side-head b{ font-size:11.5px; font-weight:700; letter-spacing:.6px; color:var(--px-mut); }
+nav.side .side-scroll{ padding:10px 6px 22px; }
+nav.side a{ margin:1px 4px; padding:9px 12px; border-radius:9px; font-size:13.5px; color:#33555a; border:none; }
+nav.side a:hover{ background:#f1f6f6; }
+nav.side a.top-link{ padding:10px 12px; font-weight:600; }
+nav.side a.active{ background:#fff; color:var(--px-teal); font-weight:700;
+  box-shadow:inset -3px 0 0 var(--px-teal), 0 1px 2px rgba(16,45,50,.06), 0 8px 18px rgba(16,45,50,.05); }
+nav.side a.active .ic{ background:#e9f3f2; color:var(--px-teal); }
+nav.side .ic{ width:26px; height:26px; border-radius:7px; background:#f1f5f5; color:#4a6a6e; font-size:14px; }
+nav.side .ng-h, nav.side .rp-h{ margin:1px 4px; padding:9px 12px; border-radius:9px; font-size:13.5px; }
+nav.side .ng-h .chev{ opacity:.26; font-size:13px; }
+nav.side .ng-b, nav.side .rp-b{ border-inline-start:1px solid var(--px-line); margin:2px 24px 8px 6px; padding-inline-start:9px; }
+nav.side .ng-b a, nav.side .rp-b a.rp-l{ padding:7px 9px; border-radius:7px; font-size:12.8px; }
+nav.side .ng.has-cur > .ng-h{ background:#fff; color:var(--px-teal); box-shadow:inset -3px 0 0 var(--px-gold); }
+nav.side .ng-s, nav.side .rp-sh{ color:#8a9a9d; font-size:10.5px; letter-spacing:.5px; margin:12px 8px 4px; }
+
+/* --- الرئيسية: هيرو أهدى، كروت بيضا بحد رمادي خفيف وظل مسطّح، لون واحد + لمسة ذهب --- */
+.dash-hero{ background:linear-gradient(135deg,#0e5f66,#0a474d); border-radius:18px; padding:20px 22px;
+  box-shadow:0 10px 26px rgba(13,92,99,.16); margin-bottom:14px; }
+.dash-hero .dh-title{ font-size:13px; color:rgba(255,255,255,.78); }
+.dash-hero .dh-big{ font-size:32px; letter-spacing:-.3px; }
+.dash-hero .dh-sub{ font-size:12.5px; color:rgba(255,255,255,.78); }
+.dash-hero .dh-pill{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); font-weight:600; }
+.dash-hero .hbar{ background:rgba(255,255,255,.18); }
+.dash-hero .hbar i{ background:var(--px-gold); }
+
+.kpis{ gap:12px; margin-bottom:14px; }
+.kpi{ background:#fff; border:1px solid var(--px-line); border-radius:14px; padding:15px 16px;
+  box-shadow:0 1px 2px rgba(16,45,50,.04); }
+.kpi .kn{ font-size:24px; color:var(--px-ink); margin-top:2px; letter-spacing:-.2px; }
+.kpi .kl{ font-size:12px; color:var(--px-mut); }
+.kpi .ic{ width:34px; height:34px; border-radius:10px; background:#eef5f4; color:var(--px-teal); font-size:15px; left:14px; top:14px; }
+.kpi.accent{ background:linear-gradient(135deg,#0e5f66,#0a474d); border:none; box-shadow:0 8px 20px rgba(13,92,99,.18); }
+
+.dcard{ background:#fff; border:1px solid var(--px-line); border-radius:14px; padding:15px 16px;
+  box-shadow:0 1px 2px rgba(16,45,50,.04); }
+.dcard h3{ font-size:13.5px; color:var(--px-ink); font-weight:700; }
+.dcard .dc-sub{ font-size:11.5px; color:var(--px-mut); margin-bottom:10px; }
+
+.chip{ border-radius:9px; border:1px solid var(--px-line); background:#fff; color:#3c5b60; font-size:12.5px; padding:6px 12px; }
+.chip.on{ background:var(--px-teal); border-color:var(--px-teal); color:#fff; }
+.chip.mint{ background:#eef5f4; border-color:#d8e8e6; color:var(--px-teal); }
+.chip.gold{ background:#fbf3e2; border-color:#efe0bd; color:#8a6a1f; }
+.page-title{ font-size:20px; letter-spacing:-.2px; color:var(--px-ink); }
+.greet .g1{ font-size:12.5px; color:var(--px-mut); }
+.greet .g2{ font-size:11.5px; color:#8a9a9d; }
+
+/* ===== v810: شاشات التقارير تاخد عرض الشاشة، جدول مريح، ورأس ثابت صح — للقراءة على الشاشة مش بس الطباعة ===== */
+@media screen {
+  main:has(.print-area) { max-width:none; padding:16px 18px 24px; }
+  /* v813: صندوق سكرول داخلي للجدول بس (زي تثبيت الصفوف في Excel) — ده اللي بيخلي الهيدر يثبت فعلاً في كروم،
+     والجداول القصيرة مش بتتأثر لأن الحد الأقصى أكبر من محتواها */
+  .print-area .table-wrap { max-height:calc(100vh - 200px) !important; overflow:auto !important; border:none !important; border-radius:0 !important; }
+  .print-area table.grid { width:100% !important; }
+  /* الهيدر صفين: كل صف يثبت عند حدّه، فمفيش تراكب ومفيش اختفاء (sticky على thead نفسه مش بيشتغل مع border-collapse) */
+  .print-area table.grid thead { position:static; }
+  .print-area table.grid thead tr:nth-child(1) th { position:sticky; top:0; z-index:6; }
+  .print-area table.grid thead tr:nth-child(2) th { position:sticky; top:40px; z-index:5; }
+  .print-area table.grid th { padding:9px 12px; }
+  .print-area table.grid td { padding:10px 12px; }
+}
+@media screen and (max-width:1024px) {
+  .print-area .table-wrap { overflow-x:auto !important; }
+  .print-area table.grid thead { position:static; }
+}
+/* بلوك فحوصات الاتزان: قابل للفتح والقفل، مقفول افتراضيًا عشان الجدول ياخد المساحة */
+.chk-block { border:1px solid var(--px-line); border-radius:12px; background:#fff; margin:0 0 14px; }
+.chk-block > summary { list-style:none; display:flex; align-items:center; gap:10px; padding:10px 14px; cursor:pointer; font-size:13px; font-weight:700; color:var(--px-ink); }
+.chk-block > summary::-webkit-details-marker { display:none; }
+.chk-block > summary::before { content:"▸"; color:var(--px-mut); font-size:12px; }
+.chk-block[open] > summary::before { content:"▾"; }
+.chk-block .cb-n { margin-inline-start:auto; font-weight:600; font-size:11.5px; color:#2f7d63; background:#eef7f2; border:1px solid #d7ecdf; border-radius:999px; padding:2px 9px; }
+.chk-block > div { padding:0 10px 10px; }
+
+/* v826: في الوضع الإنجليزي خانة الخصم والإضافة في سطر الفاتورة كانت بتتقص (المبلغ بيبان «% Amou») */
+html.lang-en table.doc-lines.fixed colgroup col:nth-child(7) { width: 12% !important; }
+html.lang-en table.doc-lines.fixed colgroup col:nth-child(6) { width: 11% !important; }
+html.lang-en table.doc-lines.fixed colgroup col:nth-child(2) { width: 10% !important; }
+html.lang-en table.doc-lines.fixed td.li-whtcell .li-wu { display: none; }
+html.lang-en table.doc-lines.fixed td.li-whtcell > input.li-wr { width: 36% !important; }
+html.lang-en table.doc-lines.fixed td.li-whtcell > input.li-wa { width: calc(62% - 4px) !important; }

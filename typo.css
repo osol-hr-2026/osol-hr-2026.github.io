@@ -1,0 +1,47 @@
+/* ===== v918: تيبوجرافي سند — Cairo (مستضاف محليًا) ===== */
+:root{
+  --font-ui: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+html, body, button, input, select, textarea, table, h1, h2, h3, h4, h5, .btn, .sm, .ghost {
+  font-family: var(--font-ui);
+}
+body{
+  font-size: 14.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { letter-spacing: -.2px; }
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+h3 { font-weight: 600; }
+
+/* هيكل البرنامج */
+header.top h1 { font-weight: 700; font-size: 22px; letter-spacing: 0; }
+header.top .brand-en { letter-spacing: .14em; font-weight: 600; }
+.login-card h1 { font-weight: 700; font-size: 34px; letter-spacing: -.4px; }
+.card h2 { font-size: 17px; font-weight: 700; letter-spacing: -.2px; }
+.report-head h2 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+nav.side a, nav.side .ng-h, .side-link { font-weight: 500; }
+
+/* النماذج */
+label.f, label { font-weight: 600; font-size: 13px; }
+input, select, textarea { font-size: 14px; font-weight: 400; }
+button, .btn { font-weight: 600; letter-spacing: .1px; }
+
+/* الجداول والأرقام */
+table.grid { font-size: 13.5px; }
+table.grid th { font-weight: 700; font-size: 12.5px; letter-spacing: .1px; }
+table.grid td { font-weight: 400; }
+table.grid td, table.grid th, td.num, th.num, .money, .kpi b, .kpi-num, .balrep td, .balrep th {
+  font-variant-numeric: tabular-nums;
+}
+.kpi b, .kpi-num { font-weight: 700; letter-spacing: -.3px; }
+.muted, .muted * { font-weight: 400; }
+.tab, .chip, .ui-seg .ui-b { font-weight: 600; }
+
+/* صفحة الترحيب/الدخول العامة */
+body .hero h1, body .sec-head h2, body .app-in h2 { font-weight: 700; letter-spacing: -.4px; }
+body .main-nav a { font-weight: 500; }
+body .main-nav a.active { font-weight: 700; }
